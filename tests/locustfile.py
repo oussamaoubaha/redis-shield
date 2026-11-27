@@ -1,6 +1,6 @@
 # tests/locustfile.py - Banc d'essai de charge Locust
 # --------------------------------------------------------------------------
-# TODO (Oussama) :
+# TODO :
 # 1. Définir la classe HttpUser avec wait_time entre 0.01s et 0.05s.
 # 2. Simuler 100 requêtes concurrentes vers /api/products.
 # 3. Valider que les 30 premières renvoient HTTP 200 et les 70 suivantes HTTP 429.

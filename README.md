@@ -2,14 +2,14 @@
 
 > **Projet P03 :** Système de Rate Limiting API REST & Protection Layer 7 DoS avec Redis NoSQL.  
 > **Établissement :** Faculté Polydisciplinaire de Khouribga (FPK) – Université Sultan Moulay Slimane (USMS).  
-> **Équipe de Réalisation :** **Oussama** (Lead Architecte / QA) & **Hiba** (Backend Developer / Redis Specialist).
+> **Équipe de Réalisation (Binôme) :** Oussama & Hiba.
 
 ---
 
 ## 📌 Présentation du Projet
-**RedisShield** est une solution de sécurité conçue pour réguler le trafic d'une API REST et bloquer les abus (Layer 7 DoS, scraping agressif) grâce à la rapidité de la mémoire vive de **Redis NoSQL**.
+**RedisShield** est une solution de sécurité et de régulation de flux conçue pour protéger les points d'entrée d'API REST contre les attaques par déni de service applicatif (Layer 7 DoS) et le scraping abusif, en s'appuyant sur la rapidité de la mémoire vive de **Redis NoSQL**.
 
-La règle métier impose un plafond strict de **30 requêtes par minute par adresse IP** avec des réponses normalisées selon les standards IETF & RFC 6585.
+La règle métier impose un plafond strict de **30 requêtes par minute par adresse IP** avec des réponses HTTP normalisées selon les standards IETF & RFC 6585.
 
 ---
 
@@ -17,44 +17,36 @@ La règle métier impose un plafond strict de **30 requêtes par minute par adre
 ```text
 redis-shield/
 ├── config/
-│   └── redis.js          # Module de connexion NoSQL (TODO: Hiba)
+│   └── redis.js          # Module de connexion NoSQL (client ioredis & Fail-Open)
 ├── middleware/
-│   └── rateLimiter.js    # Cœur de l'interception et algorithme NoSQL (TODO: Hiba & Oussama)
+│   └── rateLimiter.js    # Cœur de l'interception et algorithme NoSQL (INCR, TTL, Blacklist)
 ├── public/               # Interface Web de démonstration
-│   ├── index.html        # Structure du Dashboard (TODO: Oussama)
-│   └── app.js            # Télémétrie et graphiques temps réel (TODO: Oussama)
+│   ├── index.html        # Structure du Dashboard de supervision
+│   └── app.js            # Télémétrie et requêtes en temps réel
 ├── tests/
-│   └── locustfile.py     # Banc d'essai de charge 100 utilisateurs (TODO: Oussama)
+│   └── locustfile.py     # Banc d'essai de charge 100 requêtes (Locust)
 ├── .env.example          # Gabarit des variables d'environnement
-├── .gitignore            # Fichiers ignorés par Git
-├── package.json          # Dépendances Node.js
-└── server.js             # Serveur Express et points d'accès
+├── .gitignore            # Fichiers ignorés par Git (node_modules, .env)
+├── package.json          # Dépendances Node.js (express, ioredis, dotenv, cors)
+└── server.js             # Serveur Express et points d'accès de l'API
 ```
 
 ---
 
-## 👥 Répartition du Travail & Collaboration (RACI)
-
-- **Oussama (Lead Architecte & QA) :**
-  - Mise en place de l'architecture logicielle.
-  - Conception et développement du Dashboard Web interactif (`public/`).
-  - Élaboration du banc de test de charge massif avec Locust (`tests/`).
-  - Revue de code et intégration continue.
-
-- **Hiba (Backend Developer & Redis Specialist) :**
-  - Déploiement et configuration de Redis sous Linux Ubuntu (Port 6379).
-  - Implémentation du module de connexion Redis et tolérance aux pannes (`config/redis.js`).
-  - Développement des requêtes NoSQL atomiques (`INCR`, `EXPIRE`, `TTL`, `SISMEMBER`) dans `middleware/rateLimiter.js`.
+## 👥 Équipe de Réalisation (Binôme)
+Projet académique réalisé conjointement dans le cadre du module **Bases de Données NoSQL** :
+- **Oussama**
+- **Hiba**
 
 ---
 
-## 🚀 Démarrage pour les Collaborateurs
+## 🚀 Démarrage Rapide
 ```bash
 # 1. Cloner le projet
 git clone <URL_DU_REPO>
 cd redis-shield
 
-# 2. Installer les paquets
+# 2. Installer les dépendances
 npm install
 
 # 3. Créer son fichier .env local

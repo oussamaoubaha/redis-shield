@@ -1,6 +1,6 @@
 // middleware/rateLimiter.js - Cœur du Rate Limiting NoSQL
 // --------------------------------------------------------------------------
-// TODO (Hiba & Oussama) :
+// TODO :
 // 1. Récupérer l'adresse IP cliente (req.ip).
 // 2. Vérifier si l'IP est dans la Blacklist (commande NoSQL SISMEMBER).
 // 3. Incrémenter le compteur atomique en RAM (commande NoSQL INCR).
