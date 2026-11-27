@@ -43,7 +43,7 @@ Projet académique réalisé conjointement dans le cadre du module **Bases de Do
 ## 🚀 Démarrage Rapide
 ```bash
 # 1. Cloner le projet
-git clone <URL_DU_REPO>
+git clone https://github.com/oussamaoubaha/redis-shield.git
 cd redis-shield
 
 # 2. Installer les dépendances
