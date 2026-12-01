@@ -47,27 +47,29 @@ app.use((req, res) => {
   res.status(404).json({ error: 'Route introuvable.' });
 });
 
-// Démarrage du serveur
-const server = app.listen(PORT, () => {
-  const status = getRedisStatus();
-  console.log('====================================================');
-  console.log(`🛡️  RedisShield démarré sur http://localhost:${PORT}`);
-  console.log(`📡 Cible Redis Linux : ${status.host}:${status.port}`);
-  console.log('====================================================');
-});
-
-// Arrêt propre
-process.on('SIGINT', async () => {
-  console.log('\n[Shutdown] Fermeture propre du serveur...');
-  try {
-    await redis.quit();
-  } catch (e) {
-    // ignore
-  }
-  server.close(() => {
-    console.log('[Shutdown] Serveur arrêté.');
-    process.exit(0);
+// Démarrage du serveur (uniquement si exécuté directement)
+if (require.main === module) {
+  const server = app.listen(PORT, () => {
+    const status = getRedisStatus();
+    console.log('====================================================');
+    console.log(`🛡️  RedisShield démarré sur http://localhost:${PORT}`);
+    console.log(`📡 Cible Redis Linux : ${status.host}:${status.port}`);
+    console.log('====================================================');
   });
-});
+
+  // Arrêt propre
+  process.on('SIGINT', async () => {
+    console.log('\n[Shutdown] Fermeture propre du serveur...');
+    try {
+      await redis.quit();
+    } catch (e) {
+      // ignore
+    }
+    server.close(() => {
+      console.log('[Shutdown] Serveur arrêté.');
+      process.exit(0);
+    });
+  });
+}
 
 module.exports = app;

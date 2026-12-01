@@ -1,0 +1,43 @@
+name: RedisShield CI - Tests Automatisés
+
+on:
+  push:
+    branches:
+      - main
+      - "feature/**"
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test-personne-a:
+    name: Validation API & Redis Linux (Ubuntu)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupération du code source
+        uses: actions/checkout@v4
+
+      - name: Installation et démarrage natif de Redis sur Linux
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y redis-server
+          sudo service redis-server start
+          redis-cli ping
+
+      - name: Configuration de Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Installation des dépendances
+        run: npm ci
+
+      - name: Exécution des tests d'intégration (Redis réel + Fail-Open)
+        env:
+          REDIS_HOST: 127.0.0.1
+          REDIS_PORT: 6379
+          RATE_LIMIT: 30
+          WINDOW_SECONDS: 60
+        run: npm test
